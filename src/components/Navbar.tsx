@@ -1,0 +1,3 @@
+import { Heart, Menu, X } from 'lucide-react'
+import { useState } from 'react'
+export function Navbar() { const [open, setOpen] = useState(false); return <header className="nav"><a href="/" className="brand"><span><Heart size={20} fill="currentColor"/></span>PetAdoption</a><button className="menu" aria-label="Abrir menu" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button><nav className={open ? 'open' : ''}><a href="/animais">Animais</a><a href="/ongs">ONGs</a><a href="/forum">Fórum</a><a href="/login">Entrar</a><a className="button small" href="/cadastro">Criar conta</a></nav></header> }
