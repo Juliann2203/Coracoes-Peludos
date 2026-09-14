@@ -1,29 +1,37 @@
-# PetAdoption
+🐾 Corações Peludos
 
-MVP de uma plataforma de adoção responsável de cães e gatos, feito com React, TypeScript, Tailwind e Supabase.
+Plataforma web para adoção responsável de animais domésticos.
 
-## Executar localmente
+O Corações Peludos é um projeto desenvolvido com o objetivo de facilitar o processo de adoção de animais domésticos, aproximando pessoas interessadas em adotar de ONGs, abrigos e responsáveis por animais.
 
-1. Instale as dependências com `npm install` e inicie com `npm run dev`.
+A plataforma busca centralizar informações sobre os animais disponíveis, facilitar a comunicação entre as partes envolvidas e contribuir para um processo de adoção mais organizado e responsável.
 
-## Contas e papéis
+Atualmente, o projeto possui um MVP funcional e está passando por uma etapa de validação junto a um abrigo de animais. O objetivo dessa etapa é compreender melhor a rotina, o processo de adoção e as principais dificuldades enfrentadas pelos usuários, permitindo que as próximas versões do sistema sejam desenvolvidas com base em problemas reais.
 
-O cadastro usa Supabase Auth. O trigger cria `profiles` automaticamente; a Edge Function `complete-profile` cria o registro complementar em `adopters` ou `organizations` usando a sessão autenticada, com validação no servidor. Nunca coloque credenciais de demonstração no repositório.
+🎯 Objetivo
 
-Para criar um administrador, use o SQL Editor, após criar o usuário em Auth:
+Desenvolver uma solução tecnológica que facilite a adoção responsável de animais e melhore a comunicação entre adotantes, ONGs, abrigos e responsáveis pelos pets.
 
-```sql
-insert into public.user_roles(user_id, role) values ('UUID_DO_USUARIO', 'admin');
-```
+O projeto também busca entender as dificuldades existentes no processo de adoção para que a tecnologia seja utilizada de forma realmente útil para os envolvidos.
 
-## Segurança incluída
+👥 Público-alvo
 
-- RLS para perfis, interesses, mensagens, visitas, doações e conteúdo.
-- Funções de autorização para participantes de interesse e donos de ONG.
-- Projeção pública que não inclui dados pessoais ou Pix; estatísticas retornam somente totais agregados.
-- Bucket de imagens com políticas por pasta do perfil.
-- Validações Zod para cadastro, interesse e doação no cliente; replique-as nas server functions.
+O sistema é pensado principalmente para:
 
-## Próximos endpoints/server functions
+🏠 ONGs e abrigos de animais;
+🐶 Pessoas responsáveis por animais disponíveis para adoção;
+❤️ Pessoas interessadas em adotar;
+🤝 Pessoas envolvidas com resgate e proteção animal;
+💰 Pessoas interessadas em apoiar organizações por meio de doações.
 
-As operações de cadastro de detalhes, interesse, mudança de status, configuração Pix e confirmação de doações devem ser expostas como server functions usando a chave de serviço somente no ambiente servidor. Elas nunca devem receber um `profile_id` confiado ao navegador: obtenha `auth.uid()` da sessão e aplique as políticas desta migração.
+📌 Status
+
+O projeto possui um MVP funcional e está atualmente em contato com um abrigo para entender melhor o processo de adoção e as principais dificuldades dos usuários.
+
+A partir dessa validação, novas melhorias e funcionalidades serão definidas.
+
+🎓 Projeto acadêmico
+
+Desenvolvido como projeto acadêmico do curso de Engenharia de Software — UniEVANGÉLICA.
+
+❤️ Mais que adoção: cuidado, solidariedade e conexão.
