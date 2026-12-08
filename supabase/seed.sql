@@ -42,18 +42,24 @@ insert into public.animal_photos(animal_id,storage_path,url,is_primary) values
  ('30000000-0000-0000-0000-000000000005','seed/nina.jpg','https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=800&q=80',true)
 on conflict do nothing;
 insert into public.forum_categories(slug,name,description) values ('cuidados','Cuidados','Rotina e bem-estar'),('saude','Saúde','Prevenção e saúde'),('curiosidades','Curiosidades','Histórias e descobertas'),('adocao','Adoção','Adoção responsável') on conflict do nothing;
-insert into public.forum_topics(category_id,author_id,title,content) select c.id,'10000000-0000-0000-0000-000000000001','Como preparar a casa para um novo amigo?','Compartilhe suas dicas para tornar a chegada de um animal mais tranquila.' from public.forum_categories c where c.slug='adocao'
-union all select c.id,'10000000-0000-0000-0000-000000000002','Brinquedos caseiros seguros','Quais ideias simples funcionam para entreter cães e gatos?' from public.forum_categories c where c.slug='cuidados'
-union all select c.id,'10000000-0000-0000-0000-000000000003','A importância da castração','Vamos conversar sobre saúde e guarda responsável.' from public.forum_categories c where c.slug='saude'
-union all select c.id,'10000000-0000-0000-0000-000000000004','Meu adotado dormiu no sofá pela primeira vez','Uma pequena conquista que encheu nossa semana de alegria.' from public.forum_categories c where c.slug='curiosidades'
-union all select c.id,'10000000-0000-0000-0000-000000000005','Como escolher o porte ideal?','O que considerar antes de adotar um cão de grande porte?' from public.forum_categories c where c.slug='adocao'
-union all select c.id,'10000000-0000-0000-0000-000000000001','Rotina de passeios','Qual frequência de passeio funciona na sua casa?' from public.forum_categories c where c.slug='cuidados'
-union all select c.id,'10000000-0000-0000-0000-000000000002','Vacinação em dia','Que cuidados preventivos não podem faltar?' from public.forum_categories c where c.slug='saude'
-union all select c.id,'10000000-0000-0000-0000-000000000003','Gatos também aprendem truques','Conte uma curiosidade sobre o seu felino.' from public.forum_categories c where c.slug='curiosidades'
-union all select c.id,'10000000-0000-0000-0000-000000000004','Adaptação com outros animais','Como foi a apresentação entre os animais da casa?' from public.forum_categories c where c.slug='adocao'
-union all select c.id,'10000000-0000-0000-0000-000000000005','Enriquecimento ambiental','Ideias simples para melhorar o ambiente dos gatos.' from public.forum_categories c where c.slug='cuidados';
-insert into public.posts(organization_id,title,content,published) values
- ('20000000-0000-0000-0000-000000000001','Feira de adoção de setembro','Venha conhecer nossos resgatados na feira deste sábado.',true),
- ('20000000-0000-0000-0000-000000000003','Novos lares temporários','Estamos ampliando nossa rede de acolhimento felino.',true),
- ('20000000-0000-0000-0000-000000000004','Mutirão de castração','Inscrições abertas para o próximo mutirão comunitário.',true)
-on conflict do nothing;
+insert into public.forum_topics(category_id,author_id,title,content) 
+select v.category_id, v.author_id, v.title, v.content from (
+select c.id as category_id,'10000000-0000-0000-0000-000000000001'::uuid as author_id,'Como preparar a casa para um novo amigo?'::text as title,'Compartilhe suas dicas para tornar a chegada de um animal mais tranquila.'::text as content from public.forum_categories c where c.slug='adocao'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000002'::uuid as author_id,'Brinquedos caseiros seguros'::text as title,'Quais ideias simples funcionam para entreter cães e gatos?'::text as content from public.forum_categories c where c.slug='cuidados'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000003'::uuid as author_id,'A importância da castração'::text as title,'Vamos conversar sobre saúde e guarda responsável.'::text as content from public.forum_categories c where c.slug='saude'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000004'::uuid as author_id,'Meu adotado dormiu no sofá pela primeira vez'::text as title,'Uma pequena conquista que encheu nossa semana de alegria.'::text as content from public.forum_categories c where c.slug='curiosidades'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000005'::uuid as author_id,'Como escolher o porte ideal?'::text as title,'O que considerar antes de adotar um cão de grande porte?'::text as content from public.forum_categories c where c.slug='adocao'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000001'::uuid as author_id,'Rotina de passeios'::text as title,'Qual frequência de passeio funciona na sua casa?'::text as content from public.forum_categories c where c.slug='cuidados'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000002'::uuid as author_id,'Vacinação em dia'::text as title,'Que cuidados preventivos não podem faltar?'::text as content from public.forum_categories c where c.slug='saude'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000003'::uuid as author_id,'Gatos também aprendem truques'::text as title,'Conte uma curiosidade sobre o seu felino.'::text as content from public.forum_categories c where c.slug='curiosidades'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000004'::uuid as author_id,'Adaptação com outros animais'::text as title,'Como foi a apresentação entre os animais da casa?'::text as content from public.forum_categories c where c.slug='adocao'
+union all select c.id as category_id,'10000000-0000-0000-0000-000000000005'::uuid as author_id,'Enriquecimento ambiental'::text as title,'Ideias simples para melhorar o ambiente dos gatos.'::text as content from public.forum_categories c where c.slug='cuidados'
+) v where not exists (select 1 from public.forum_topics t where t.title = v.title);
+insert into public.posts(organization_id,title,content,published) 
+select v.organization_id, v.title, v.content, v.published from (values
+
+ ('20000000-0000-0000-0000-000000000001'::uuid,'Feira de adoção de setembro','Venha conhecer nossos resgatados na feira deste sábado.',true),
+ ('20000000-0000-0000-0000-000000000003'::uuid,'Novos lares temporários','Estamos ampliando nossa rede de acolhimento felino.',true),
+ ('20000000-0000-0000-0000-000000000004'::uuid,'Mutirão de castração','Inscrições abertas para o próximo mutirão comunitário.',true)
+) as v(organization_id, title, content, published)
+where not exists (select 1 from public.posts p where p.title = v.title);
