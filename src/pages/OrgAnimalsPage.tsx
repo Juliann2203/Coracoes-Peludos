@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { OrganizationGate } from '../components/Gates'
 import { Loading } from '../components/Loading'
+import { SafeImage } from '../components/SafeImage'
 import { PanelShell, StatusPill } from '../components/PanelShell'
 import { animalStatusLabel, genderLabel, sizeLabel, speciesLabel } from '../lib/labels'
 import { errorMessage, useLoad } from '../lib/useLoad'
 import { getOrgAnimals, getOrgInterests, setAnimalStatus } from '../services/private'
 import type { AnimalStatus } from '../types'
 
-const fallback = 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=70'
 const statuses: AnimalStatus[] = ['available', 'in_process', 'adopted', 'archived']
 
 export function OrgAnimalsPage() {
@@ -33,10 +33,10 @@ function Content({ orgId }: { orgId: string }) {
     {loading ? <Loading/> : error ? <div className="notice error">{error}</div> : !data?.animals.length
       ? <div className="empty panel-empty"><p>Você ainda não cadastrou nenhum animal.</p><a className="button" href="/ong/painel/animais/novo">Cadastrar o primeiro animal</a></div>
       : <div className="pa-list">{data.animals.map(animal => {
-          const photo = animal.animal_photos.find(p => p.is_primary)?.url ?? animal.animal_photos[0]?.url ?? fallback
+          const photo = animal.animal_photos.find(p => p.is_primary)?.url ?? animal.animal_photos[0]?.url
           const waiting = data.interests.filter(i => i.animal_id === animal.id && i.status === 'pending').length
           return <article className="pa-item" key={animal.id}>
-            <img src={photo} alt={`Foto de ${animal.name}`}/>
+            <SafeImage src={photo} alt={`Foto de ${animal.name}`}/>
             <div className="pa-item-body">
               <div className="pa-item-head"><h3>{animal.name}</h3><StatusPill tone={animal.status}>{animalStatusLabel[animal.status]}</StatusPill></div>
               <p className="pa-meta">{speciesLabel[animal.species]} · {sizeLabel[animal.size]} · {animal.age} {animal.age === 1 ? 'ano' : 'anos'} · {genderLabel[animal.gender]} · {animal.city}/{animal.state}</p>

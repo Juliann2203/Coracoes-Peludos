@@ -2,13 +2,12 @@ import { useState } from 'react'
 import { CalendarDays, CheckCircle2, Heart } from 'lucide-react'
 import { AdopterGate } from '../components/Gates'
 import { Loading } from '../components/Loading'
+import { SafeImage } from '../components/SafeImage'
 import { PanelShell, StatusPill } from '../components/PanelShell'
 import { chatOpenStatuses, formatDate, interestStatusHelp, interestStatusLabel, isActiveInterest } from '../lib/labels'
 import { errorMessage, useLoad } from '../lib/useLoad'
 import { cancelInterest, getMyInterests } from '../services/private'
 import type { MyInterest } from '../types'
-
-const fallback = 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=400&q=70'
 
 export function AdopterDashboard() {
   return <AdopterGate>{({ profile, adopterId }) => <Content name={profile.name} adopterId={adopterId}/>}</AdopterGate>
@@ -43,7 +42,7 @@ function Content({ name, adopterId }: { name: string; adopterId: string }) {
     {loading ? <Loading/> : error ? <div className="notice error">{error}</div> : !interests.length
       ? <div className="empty panel-empty"><p>Quando você demonstrar interesse em um animal, ele aparecerá aqui.</p><a className="button" href="/animais">Encontrar animais</a></div>
       : <div className="pa-list">{interests.map(item => <article className="pa-item" key={item.id}>
-          <img src={item.animal?.photo_url ?? fallback} alt=""/>
+          <SafeImage src={item.animal?.photo_url} alt=""/>
           <div className="pa-item-body">
             <div className="pa-item-head">
               <h3>{item.animal ? <a href={`/animais/${item.animal.id}`}>{item.animal.name}</a> : 'Animal indisponível'}</h3>

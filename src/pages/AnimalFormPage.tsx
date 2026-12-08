@@ -2,6 +2,7 @@ import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { z } from 'zod'
 import { OrganizationGate } from '../components/Gates'
 import { Loading } from '../components/Loading'
+import { SafeImage } from '../components/SafeImage'
 import { PanelShell } from '../components/PanelShell'
 import type { AppProfile } from '../lib/auth'
 import { errorMessage, useLoad } from '../lib/useLoad'
@@ -90,7 +91,7 @@ function Content({ profile, organization, animalId }: { profile: AppProfile; org
           <input name="photo" type="file" accept="image/*" onChange={onPhoto}/>
           <small>JPG, PNG ou WebP, até 5 MB.</small>
         </label>
-        {(preview || currentPhoto) && <img className="pa-preview" src={preview || currentPhoto} alt="Pré-visualização da foto"/>}
+        {(preview || currentPhoto) && <SafeImage className="pa-preview" src={preview || currentPhoto} alt="Pré-visualização da foto"/>}
         <div className="pa-actions">
           <button className="button" disabled={saving}>{saving ? 'Salvando...' : editing ? 'Salvar alterações' : 'Cadastrar animal'}</button>
           <a className="button light" href="/ong/painel/animais">Cancelar</a>
